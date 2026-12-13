@@ -53,3 +53,168 @@ button:active,
 a:active {
   transform: scale(0.96);
 }
+
+@media screen {
+  /* 浅色：Native 玻璃（暖白画布、顶部青雾+暖光、毛玻璃面板、琥珀强调） */
+  :root {
+    --t-bg: #f6f6f4;
+    --t-surface: rgba(255, 255, 255, 0.78);
+    --t-surface-a: rgba(255, 255, 255, 0.72);
+    --t-surface2: rgba(255, 255, 255, 0.55);
+    --t-well: #ecece9;
+    --t-well2: #e2e0db;
+    --t-ink: #111113;
+    --t-ink15: #2c2c2e;
+    --t-ink2: #6e6e73;
+    --t-ink3: #98989f;
+    --t-ink4: #b4b4b9;
+    --t-ink-inv: #f5f5f7;
+    --t-line-soft: rgba(255, 255, 255, 0.9);
+    --t-line: #dcdcd8;
+    --t-line-strong: #c9c9c4;
+    --t-accent-bg: #f2c97a;
+    --t-on-accent: #111113;
+    --t-accent-text: #96600f;
+    --t-accent-text2: #b4791f;
+    --t-accent-line: #b4791f;
+    --t-accent-soft: rgba(242, 201, 122, 0.22);
+    --t-accent-soft2: rgba(242, 201, 122, 0.38);
+    --t-toast: #1c1c1e;
+    --t-r-card: 24px;
+    --t-r-ctl-lg: 16px;
+    --t-r-ctl: 12px;
+    --t-shadow: 0 8px 28px rgba(17, 17, 19, 0.06);
+    --t-shadow-lg: 0 16px 40px rgba(17, 17, 19, 0.12);
+  }
+  body {
+    background-image:
+      radial-gradient(120% 340px at 85% -60px, rgba(242, 201, 122, 0.35), rgba(242, 201, 122, 0) 60%),
+      linear-gradient(180deg, #dce5eb 0, rgba(220, 229, 235, 0) 300px);
+    background-repeat: no-repeat;
+  }
+  .bg-white, .bg-white\/95 {
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+  /* 底部导航：悬浮玻璃胶囊 */
+  nav.fixed {
+    left: 16px; right: 16px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+    box-shadow: 0 16px 40px rgba(17, 17, 19, 0.14);
+    overflow: hidden;
+  }
+  html.dark nav.fixed { border-color: rgba(255, 255, 255, 0.12); }
+  html.dark .bg-white, html.dark .bg-white\/95 {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ===== 主题层（2026-12-13，Stringers 参考库）=====
+   现有页面大量硬编码 Tailwind 灰/蓝类名，这里把它们统一映射到
+   CSS 变量上换皮，不改页面结构与交互；深色模式走 Linear 数值。
+   全部限定 @media screen，打印样式不受影响。 */
+@media screen {
+  body {
+    background-color: var(--t-bg);
+    color: var(--t-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  html { background-color: var(--t-bg); }
+
+  /* 表面 */
+  .bg-white { background-color: var(--t-surface) !important; }
+  .bg-white\/95 { background-color: var(--t-surface-a) !important; }
+  .bg-gray-50 { background-color: var(--t-surface2) !important; }
+  .bg-gray-100 { background-color: var(--t-well) !important; }
+  .bg-gray-200 { background-color: var(--t-well2) !important; }
+  .bg-gray-400 { background-color: var(--t-ink3) !important; }
+  .bg-gray-600, .bg-gray-700, .bg-gray-800, .bg-gray-900,
+  .bg-gray-900\/95, .bg-gray-800\/60 { background-color: var(--t-toast) !important; }
+  .hover\:bg-gray-50:hover, .active\:bg-gray-50:active { background-color: var(--t-surface2) !important; }
+  .active\:bg-gray-100:active { background-color: var(--t-well) !important; }
+  .hover\:bg-gray-800:hover, .active\:bg-gray-800:active { background-color: var(--t-toast) !important; }
+
+  /* 强调色 */
+  .bg-blue-600 { background-color: var(--t-accent-bg) !important; }
+  .bg-blue-600.text-white { color: var(--t-on-accent) !important; }
+  .bg-blue-50, .bg-blue-950, .bg-blue-950\/40, .bg-blue-900, .bg-blue-900\/30, .bg-blue-900\/40 {
+    background-color: var(--t-accent-soft) !important;
+  }
+  .bg-blue-100 { background-color: var(--t-accent-soft2) !important; }
+  .text-blue-600, .text-blue-700 { color: var(--t-accent-text) !important; }
+  .text-blue-300, .text-blue-400, .text-blue-200 { color: var(--t-accent-text2) !important; }
+  .border-blue-500, .border-blue-600 { border-color: var(--t-accent-line) !important; }
+  .border-blue-200, .border-blue-300 { border-color: var(--t-accent-soft2) !important; }
+  .ring-blue-100 { --tw-ring-color: var(--t-accent-soft) !important; }
+  .focus\:border-blue-500:focus { border-color: var(--t-accent-line) !important; }
+  .focus\:ring-blue-100:focus { --tw-ring-color: var(--t-accent-soft) !important; }
+  .accent-blue-600 { accent-color: var(--t-accent-bg) !important; }
+  .file\:bg-blue-50::file-selector-button { background-color: var(--t-accent-soft) !important; }
+  .file\:text-blue-600::file-selector-button { color: var(--t-accent-text) !important; }
+
+  /* 文字灰阶 */
+  .text-gray-900, .text-gray-800 { color: var(--t-ink) !important; }
+  .text-gray-700 { color: var(--t-ink15) !important; }
+  .text-gray-600, .text-gray-500 { color: var(--t-ink2) !important; }
+  .text-gray-400 { color: var(--t-ink3) !important; }
+  .text-gray-300, .text-gray-200 { color: var(--t-ink4) !important; }
+  .text-gray-100 { color: var(--t-ink-inv) !important; }
+  .placeholder\:text-gray-400::placeholder { color: var(--t-ink3) !important; }
+
+  /* 线条 */
+  .border-gray-100 { border-color: var(--t-line-soft) !important; }
+  .border-gray-200 { border-color: var(--t-line) !important; }
+  .border-gray-300 { border-color: var(--t-line-strong) !important; }
+  .border-gray-600, .border-gray-700, .border-gray-800 { border-color: var(--t-line) !important; }
+  .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+  .divide-gray-800 > :not([hidden]) ~ :not([hidden]) { border-color: var(--t-line-soft) !important; }
+  .ring-gray-300, .ring-gray-700, .ring-gray-900 { --tw-ring-color: var(--t-line) !important; }
+  .ring-white { --tw-ring-color: var(--t-surface) !important; }
+
+  /* 圆角与阴影 */
+  .rounded-2xl { border-radius: var(--t-r-card) !important; }
+  .rounded-t-2xl { border-top-left-radius: var(--t-r-card) !important; border-top-right-radius: var(--t-r-card) !important; }
+  .rounded-3xl { border-radius: calc(var(--t-r-card) + 4px) !important; }
+  .rounded-xl { border-radius: var(--t-r-ctl-lg) !important; }
+  .rounded-lg { border-radius: var(--t-r-ctl) !important; }
+  .shadow-sm { box-shadow: var(--t-shadow) !important; }
+  .shadow-lg, .shadow-xl { box-shadow: var(--t-shadow-lg) !important; }
+}
+
+@media screen {
+  /* 深色：Linear 数值（暖近黑画布、靛蓝克制、发丝线） */
+  html.dark {
+    --t-bg: #0e0e10;
+    --t-surface: #161618;
+    --t-surface-a: rgba(22, 22, 24, 0.92);
+    --t-surface2: #1a1a1d;
+    --t-well: #1d1d20;
+    --t-well2: #26262b;
+    --t-ink: #ededef;
+    --t-ink15: #d6d6da;
+    --t-ink2: #a0a0a8;
+    --t-ink3: #75757d;
+    --t-ink4: #55555c;
+    --t-ink-inv: #ededef;
+    --t-line-soft: rgba(255, 255, 255, 0.05);
+    --t-line: rgba(255, 255, 255, 0.07);
+    --t-line-strong: rgba(255, 255, 255, 0.14);
+    --t-accent-bg: #5e6ad2;
+    --t-on-accent: #ffffff;
+    --t-accent-text: #8f98f5;
+    --t-accent-text2: #8f98f5;
+    --t-accent-line: #5e6ad2;
+    --t-accent-soft: rgba(94, 106, 210, 0.14);
+    --t-accent-soft2: rgba(94, 106, 210, 0.22);
+    --t-toast: #26262b;
+    --t-r-card: 14px;
+    --t-r-ctl-lg: 10px;
+    --t-r-ctl: 8px;
+    --t-shadow: none;
+    --t-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  html.dark body { background-image: none; }
+}
