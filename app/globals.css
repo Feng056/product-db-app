@@ -222,3 +222,19 @@ a:active {
 @media screen and (max-width: 767px) {
   body { padding-top: env(safe-area-inset-top); }
 }
+
+@media screen {
+  /* 深色下语义浅色底/边框压暗，避免浅粉边框刺眼（Linear urgent 色） */
+  html.dark .border-red-200 { border-color: rgba(242, 120, 75, 0.35) !important; }
+  html.dark .text-red-600, html.dark .text-red-500 { color: #f2784b !important; }
+  html.dark .bg-red-50, html.dark .bg-red-100, html.dark .bg-red-900, html.dark .bg-red-950 {
+    background-color: rgba(242, 120, 75, 0.12) !important;
+  }
+  html.dark .bg-green-50, html.dark .bg-green-100 { background-color: rgba(76, 183, 130, 0.12) !important; }
+  html.dark .bg-amber-50, html.dark .bg-amber-100, html.dark .bg-orange-50, html.dark .bg-orange-100 {
+    background-color: rgba(240, 191, 76, 0.12) !important;
+  }
+  html.dark .bg-purple-50, html.dark .bg-purple-100, html.dark .bg-violet-100, html.dark .bg-indigo-100 {
+    background-color: rgba(143, 152, 245, 0.14) !important;
+  }
+}
