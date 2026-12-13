@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "多用户产品资料管理",
     start_url: "/products",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#2563eb",
+    background_color: "#f6f6f4",
+    theme_color: "#f6f6f4",
     lang: "zh-CN",
     icons: [
       {
